@@ -20,7 +20,13 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - name: Build and publish
+      - name: Build
+        run: npx electron-vite build && npx electron-builder --win nsis --publish never
+      # כמו בסטודיו: התג נקבע על הקוד שנבנה. גרסה שכבר פורסמה לא נדרסת (מעלים version ב-package.json).
+      - name: Publish
+        shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-vite build && npx electron-builder --win nsis --publish always
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          gh release create "v$v" release/*.exe release/latest.yml --target "$GITHUB_SHA" --title "גרסה $v" --notes "נבנה מ-$GITHUB_SHA" --latest
