@@ -1,0 +1,9 @@
+/* בועת הסבר: בריחוף ובמיקוד מקלדת. בהירה על כהה (כותרת) וכהה על בהיר. בלי מעבר (נבדקת מיד). */
+.tip-wrap { position: relative; display: inline-flex; }
+.tip-wrap.block { display: block; }
+.tip-wrap.block > :first-child { width: 100%; }
+.tip { position: absolute; inset-inline-start: 50%; transform: translateX(calc(50% + var(--tip-shift, 0px))); z-index: 50; background: var(--tip-bg); color: var(--tip-ink); font-size: var(--fs-xs); font-weight: 400; line-height: 1.35; padding: 6px 10px; border-radius: 8px; width: max-content; max-width: 260px; white-space: normal; text-align: right; pointer-events: none; visibility: hidden; opacity: 0; transition: none; box-shadow: var(--shadow); }
+.tip-bottom { top: calc(100% + 6px); }
+.tip-top { bottom: calc(100% + 6px); }
+.tip-wrap:hover > .tip, .tip-wrap:focus-within > .tip { visibility: visible; opacity: 1; }
+.top .tip { background: #ffffff; color: var(--ink); }

@@ -1,0 +1,10 @@
+/* חלון ההפעלה הראשונה: צף בפינה, נשאר במעבר בין מסכים, גודל ניתן לשינוי (פינה). */
+.float { position: fixed; inset-inline-start: 20px; bottom: 20px; z-index: 40; width: 320px; min-width: 260px; max-width: min(560px, calc(100vw - 40px)); max-height: calc(100vh - 120px); overflow: auto; resize: horizontal; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 30px rgba(20, 35, 80, .18); }
+.float.min { width: auto; resize: none; overflow: visible; }
+.float-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 6px; border-bottom: 1px solid var(--line); cursor: default; }
+.float-head > .icon { color: var(--acc2); margin-inline-start: 6px; }
+.float-head b { flex: 1; }
+.float.min .float-head { border-bottom: 0; }
+.float-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.float-step { display: flex; flex-direction: column; background: var(--card2); border-radius: 10px; padding: 10px; }
+.float .tip-top, .float .tip-bottom { max-width: 200px; }

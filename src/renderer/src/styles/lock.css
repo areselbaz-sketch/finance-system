@@ -1,0 +1,5 @@
+.lock { height: 100%; display: flex; padding: 24px; background: linear-gradient(160deg, var(--bg), var(--soft-1)); overflow-y: auto; }
+.lock-card { margin: auto; width: min(420px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
+.brand.big { font-size: var(--fs-md); }
+.brand.big > span:last-child { display: flex; flex-direction: column; }
+.lock-card .form-narrow { max-width: none; }
