@@ -50,6 +50,6 @@
       "uninstallerIcon": "build/icon.ico",
       "artifactName": "tochna-tova-finance-setup-${version}.${ext}"
     },
-    "publish": { "provider": "github", "owner": "areselbaz-sketch", "repo": "finance-system", "private": true, "releaseType": "release" }
+    "publish": { "provider": "github", "owner": "areselbaz-sketch", "repo": "finance-system", "private": true }
   }
 }
