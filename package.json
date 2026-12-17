@@ -2,7 +2,7 @@
   "name": "finance-system",
   "private": true,
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "תוכנה טובה כספים",
   "main": "out/main/index.js",
   "scripts": {
@@ -50,6 +50,6 @@
       "uninstallerIcon": "build/icon.ico",
       "artifactName": "tochna-tova-finance-setup-${version}.${ext}"
     },
-    "publish": { "provider": "github", "owner": "areselbaz-sketch", "repo": "finance-system", "private": true }
+    "publish": { "provider": "generic", "url": "https://updates.invalid" }
   }
 }
