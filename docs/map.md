@@ -1,5 +1,24 @@
 # מפת הקוד
-- README.md: מה המערכת ואיפה המסמכים.
-- CLAUDE.md: כללי עבודה.
-- docs/spec.md, docs/spec-detailed.pdf: האפיון (אושר 17.12.2026).
-- docs/tasks.md: משימות לפי שלבים.
+- README.md: מה המערכת ואיפה המסמכים. CLAUDE.md: כללי עבודה.
+- docs/spec.md, docs/spec-detailed.pdf: האפיון (אושר 17.12.2026). docs/tasks.md: משימות לפי שלבים. docs/test-guide.md: מדריך טסט.
+- src/shared/: מה ששני הצדדים משתמשים בו. api.ts (החוזה בין המסכים לצד הראשי), routes.ts (לשוניות, לשוניות משנה, אריחי הגדרות), errors.ts (קוד שגיאה ← מה קרה, מה עושים, כפתור), hebdate.ts (עברי ולועזי), restdays.ts (שבת וחג).
+- src/main/index.ts: רק מחבר. מצב רגיל וחלון, ומצב שקט --sync.
+- src/main/core.ts: הכספת, המסד, ההגדרות והנעילה.
+- src/main/crypto/: aes.ts (הצפנת קובץ AES-GCM), vault.ts (סודות ב-safeStorage, קובץ לכל סוד).
+- src/main/db/: database.ts (sql.js בקובץ מוצפן), schema.ts (שינויים לפי הסדר), scoped.ts (סינון לפי מרחב), settings.ts, audit.ts (יומן נעול).
+- src/main/security/: hello.ts (Windows Hello דרך PowerShell), pin.ts (קוד כניסה, גיבוב והמתנה), session.ts (נעילה), service.ts.
+- src/main/backup/: backup.ts (גיבוי, בדיקה, 30 אחרונים), recovery.ts (קוד שחזור), service.ts (תיקייה, גיבוי יומי, שחזור).
+- src/main/schedule/: task.ts (משימת 07:00 ב-Task Scheduler), tray.ts (מגש).
+- src/main/sync/: run.ts (מנוע הסנכרון, דילוג בשבת וחג), service.ts.
+- src/main/connectors/: index.ts (רשימת החיבורים). כל חיבור בתיקייה משלו מהשלב הבא.
+- src/main/onboarding/: steps.ts (שלבי ההפעלה הראשונה), service.ts.
+- src/main/attention.ts: "צריך אותך עכשיו".
+- src/main/updates/updater.ts: עדכונים דרך השרת של הסטודיו.
+- src/main/ipc/: handle.ts (חסימה כשנעול), security.ts, backup.ts, system.ts.
+- src/preload/index.ts: window.fin.
+- src/renderer/src/App.tsx: כותרת, לשוניות, ניווט, חלון צף. Icons.tsx: כל האייקונים.
+- src/renderer/src/ui/: Tip (בועה), basics (Loading, EmptyState, Card, Btn), ErrorBox, Secret (עינית), DateLine, useData, nav.
+- src/renderer/src/screens/: home/, transactions/, documents/, reports/, settings/ (קובץ לכל סעיף), lock/, onboarding/SetupFloat.
+- src/renderer/src/styles/: theme.css (משתנים), base, tip, layout ואחד לכל תחום.
+- test/: בדיקות יחידה (vitest). tests/ui/: בדיקות מסכים בדפדפן עם window.fin מדומה (axe, פריסה, אורך, בועות).
+- .github/workflows/: ci.yml (בקשת מיזוג), installer.yml (מתקין, רק ידני).

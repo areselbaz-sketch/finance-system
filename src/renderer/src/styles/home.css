@@ -1,0 +1,23 @@
+.home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; align-items: start; }
+.attention { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.att { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); }
+.att-red { background: var(--err-bg); border-color: var(--err-line); }
+.att-todo { background: var(--card2); }
+.att-count { display: inline-flex; min-width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 999px; background: var(--card); font-weight: 700; }
+.att-red .att-count { color: var(--err); }
+.att-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.all-clear { display: flex; gap: 8px; align-items: center; color: var(--ok); background: var(--ok-bg); padding: 10px 12px; border-radius: 12px; }
+.health { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; margin-top: 14px; }
+.health-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; align-items: center; text-align: right; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; width: 100%; }
+.health-item .icon { grid-row: span 2; color: var(--acc2); }
+.health-item b { overflow-wrap: anywhere; }
+.health-item.bad { border-color: var(--err-line); background: var(--err-bg); }
+.health-item.bad .icon { color: var(--err); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); gap: 12px; }
+.tile { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 14px; color: var(--soft-ink); min-width: 0; }
+.tile.soft-1 { background: var(--soft-1); }
+.tile.soft-2 { background: var(--soft-2); }
+.tile.soft-3 { background: var(--soft-3); }
+.tile-label { font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.tile-num { font-size: var(--fs-lg); }
+.tile .chip { align-self: flex-start; }
